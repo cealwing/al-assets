@@ -100,7 +100,7 @@
 /* ============================================================ BLOQUE 5: ROL ============================================================ */
 .ncve[data-tablilla="rol1"],.ncve[data-tablilla="rol2"]{width:clamp(300px,100%,52rem);}
 
-.ncve[data-tablilla="rol1"] [data-section="main"]{background:var(--tbckg0);backdrop-filter:var(--ft-blur);padding:clamp(3rem,10%,2rem);}
+.ncve[data-tablilla="rol1"] [data-section="main"]{background:var(--tbckg0);backdrop-filter:var(--ft-blur);padding:clamp(2rem,5%,3rem);}
 .ncve[data-tablilla="rol1"] [data-section="main"]>b{font:3rem var(--f-deco);line-height:1em;text-align:center;text-transform:lowercase;display:block;color:var(--group-25);-webkit-text-stroke:clamp(.25px,.1em,.5px) var(--group);margin-top:clamp(1rem,5%,3rem);}
 .ncve[data-tablilla="rol1"] [data-section="main"]>i{font:700 var(--fs-smaller) var(--f-mono);line-height:1em;text-align:justify;text-align-last:center;text-transform:uppercase;display:block;max-width:70%;margin-inline:auto;color:var(--text2);font-style:normal;}
 .ncve[data-tablilla="rol1"] [data-section="text"]{margin-block:clamp(1rem,5%,2.5rem);font-size: var(--fs-body) !important;line-height:1.45em;}
