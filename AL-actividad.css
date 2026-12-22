@@ -1,0 +1,245 @@
+
+/* =========================================
+   ARCANUM LEGIO
+   Actividad y censo — v1.0
+   ========================================= */
+
+#al-actividad-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0,0,0,.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+
+#al-actividad-panel[hidden] {
+    display: none !important;
+}
+
+#al-actividad-panel * {
+    box-sizing: border-box;
+}
+
+#al-actividad-panel .al-act-window {
+    width: min(660px, 92vw);
+    max-height: 85vh;
+    overflow: auto;
+    background: #141417;
+    border: 1px solid #38383f;
+    padding: 28px;
+    color: #bcbcc4;
+    box-shadow: 0 15px 60px #0008;
+    font-family: inherit;
+}
+
+#al-actividad-panel .al-act-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#al-actividad-panel .al-act-title {
+    font-size: 19px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #9cabc5;
+}
+
+#al-actividad-panel .al-act-user {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #888891;
+    margin: 8px 0 22px;
+}
+
+#al-actividad-panel .al-act-controls {
+    display: flex;
+    gap: 16px;
+}
+
+#al-actividad-panel .al-act-controls button {
+    background: transparent;
+    border: 0;
+    color: #9cabc5;
+    cursor: pointer;
+    font-size: 17px;
+    padding: 4px;
+}
+
+#al-actividad-panel .al-act-controls button:hover {
+    color: #eee;
+}
+
+#al-actividad-panel .al-act-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+#al-actividad-panel .al-act-stat {
+    background: #1b1b20;
+    border: 1px solid #303038;
+    padding: 18px 5px;
+    text-align: center;
+}
+
+#al-actividad-panel .al-act-number {
+    display: block;
+    font-size: 30px;
+    line-height: 1.3;
+    color: #9cabc5;
+}
+
+#al-actividad-panel .al-act-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#al-actividad-panel .al-act-section {
+    color: #9cabc5;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid #38383f;
+    padding: 12px 0;
+    margin-top: 15px;
+}
+
+#al-actividad-panel .al-act-role {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #27272d;
+}
+
+#al-actividad-panel .al-act-role > div {
+    min-width: 0;
+}
+
+#al-actividad-panel .al-act-role-name {
+    font-size: 13px;
+    color: #c5c5ce;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+#al-actividad-panel a.al-act-role-name:hover {
+    color: #9cabc5;
+    text-decoration: underline;
+}
+
+#al-actividad-panel .al-act-author {
+    font-size: 10px;
+    color: #85858e;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+#al-actividad-panel .al-act-status {
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 6px 9px;
+    border: 1px solid currentColor;
+    flex-shrink: 0;
+}
+
+#al-actividad-panel .al-act-pending {
+    color: #c6a184;
+}
+
+#al-actividad-panel .al-act-done {
+    color: #8da88b;
+}
+
+#al-actividad-panel .al-act-progress {
+    color: #8294af;
+}
+
+#al-actividad-panel .al-act-inactive {
+    color: #96969f;
+}
+
+#al-actividad-panel .al-act-role.inactive {
+    opacity: .85;
+}
+
+#al-actividad-panel .al-act-footer {
+    font-size: 9px;
+    text-align: right;
+    color: #85858e;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+#al-actividad-panel .al-act-loading {
+    padding: 35px 0;
+    text-align: center;
+    color: #9cabc5;
+    font-size: 12px;
+}
+
+#al-actividad-panel .al-act-empty {
+    padding: 15px 0;
+    opacity: .7;
+    font-size: 12px;
+}
+
+#al-actividad-panel .al-act-spinning {
+    animation: al-act-spin 1.2s linear infinite;
+}
+
+@keyframes al-act-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 600px) {
+
+    #al-actividad-panel .al-act-window {
+        padding: 18px;
+        max-height: 90vh;
+    }
+
+    #al-actividad-panel .al-act-title {
+        font-size: 15px;
+        letter-spacing: 1px;
+    }
+
+    #al-actividad-panel .al-act-number {
+        font-size: 24px;
+    }
+
+    #al-actividad-panel .al-act-label {
+        font-size: 8px;
+        letter-spacing: .5px;
+    }
+
+    #al-actividad-panel .al-act-stats {
+        gap: 6px;
+    }
+
+    #al-actividad-panel .al-act-role {
+        gap: 8px;
+    }
+
+    #al-actividad-panel .al-act-status {
+        font-size: 8px;
+        padding: 5px 6px;
+        letter-spacing: .5px;
+    }
+
+    #al-actividad-panel .al-act-role-name {
+        font-size: 12px;
+    }
+}
